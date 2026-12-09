@@ -1,0 +1,822 @@
+/* Variables */
+:root {
+  /* Couleurs de la maquette */
+  --creme: #fbf0d9;
+  --sable: #eedba8;
+  --noir: #1c1a17;
+  --rouge: #b33a24;
+  --jaune: #f0b43c;
+  --vert: #1e3734;
+  --gris-clair: #e3e3e3;
+
+  /* Rôles */
+  --texte: var(--noir);
+  --texte-inverse: var(--creme);
+  --surface: var(--creme);
+  --surface-alt: var(--sable);
+  --surface-sombre: var(--vert);
+  --bordure: var(--noir);
+  --accent: var(--jaune);
+  --action: var(--rouge);
+
+  /* police */
+  --font-titre: "Rubik", system-ui, sans-serif;
+  --font-texte: "Work Sans", system-ui, sans-serif;
+
+  /* taille */
+  --text-sm: 0.875rem; /* 14 px */
+  --text-base: 1rem; /* 16 px */
+  --text-lg: 1.3125rem; /* 21 px */
+  --text-xl: 1.75rem; /* 28 px */
+  --text-2xl: 2.375rem; /* 38 px */
+  --text-3xl: 3.125rem; /* 50 px */
+
+  /* espacement des lettres (% Figma → em CSS) */
+  --ls-etiquette: 0.04em; /*  4 %   */
+  --ls-normal: 0; /*  0 %   */
+  --ls-titre-tertiaire: -0.01em; /* -1 %   */
+  --ls-titre-second: -0.015em; /* -1,5 % */
+  --ls-titre-princ: -0.02em; /* -2 %   */
+
+  /* rayon */
+  --ry-bouton: 999px; /* bouton */
+  --ry-cadre: 14px; /* cartes, images */
+  --ry-champ: 8px; /* champs contact */
+
+  /* Espacement (comme dans le cours) */
+  --space-1: 0.25rem; /*  4 px */
+  --space-2: 0.5rem; /*  8 px */
+  --space-3: 1rem; /* 16 px */
+  --space-4: 1.5rem; /* 24 px */
+  --space-5: 2.5rem; /* 40 px */
+  --space-6: 4rem; /* 64 px */
+
+  --gouttiere: 24px; /* les marges sur les côtés */
+  --cible: 44px; 
+
+  /* Ombre décalée des boutons et des cartes */
+  --ombre: 4px 4px 0 var(--bordure);
+  --ombre-carte: 6px 6px 0 var(--bordure);
+
+  --duree: 0.2s;
+}
+
+
+/* Bases */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-texte);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--texte);
+  background-color: var(--surface);
+  overflow-wrap: break-word;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-titre);
+  line-height: 1.1;
+}
+
+h1 {
+  letter-spacing: var(--ls-titre-princ);
+}
+
+h2 {
+  letter-spacing: var(--ls-titre-second);
+}
+
+h3 {
+  letter-spacing: var(--ls-titre-tertiaire);
+}
+
+p,
+figure,
+dl {
+  margin: 0 0 var(--space-3);
+}
+
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Pour que le contenue n'aille pas jusqu'aux bords mais que la couleur y aille */
+main > * {
+  padding-inline: var(--gouttiere);
+}
+
+
+/* Blocs communs pour toutes les pages */
+
+/* header */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) var(--gouttiere);
+  border-bottom: 2px solid var(--bordure);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-titre);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu-button,
+.menu-close {
+  display: grid;
+  place-items: center;
+  min-width: var(--cible);
+  min-height: var(--cible);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* Menu ouvert */
+.menu {
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: var(--space-3) var(--gouttiere);
+  border: 0;
+  background-color: var(--surface-sombre);
+  color: var(--texte-inverse);
+}
+
+.menu-close {
+  margin-left: auto;
+  filter: invert(1); /* l'icône noire devient claire sur le fond vert */
+}
+
+.menu-list {
+  margin-top: var(--space-5);
+}
+
+.menu-list a {
+  display: block;
+  padding-block: var(--space-3);
+  border-bottom: 1px solid;
+  font-family: var(--font-titre);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu-list a:hover {
+  color: var(--accent);
+}
+
+/* Fil d'Ariane */
+.breadcrumb {
+  padding-top: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-inline: var(--space-2);
+}
+
+.breadcrumb a {
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* Accroche */
+.hero {
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.hero-title {
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  hyphens: auto; /* coupe le mot programmation en 2 avec un tiret si il est trop long et ne rentre pas */
+}
+
+.hero-text {
+  font-size: var(--text-lg);
+  line-height: 1.45;
+}
+
+/* Sections */
+.section {
+  padding-block: var(--space-6);
+}
+
+.section-title {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+}
+
+.section-more {
+  margin-top: var(--space-5);
+}
+
+/* Étiquette */
+.tag {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--ry-bouton);
+  background-color: var(--accent);
+  font-family: var(--font-titre);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--ls-etiquette);
+  text-transform: uppercase;
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--cible);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--bordure);
+  border-radius: var(--ry-bouton);
+  box-shadow: var(--ombre);
+  background-color: var(--surface);
+  color: var(--texte);
+  font-family: var(--font-titre);
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--duree), box-shadow var(--duree);
+}
+
+/* le bouton qui s'enfonce */
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--bordure);
+}
+
+.btn-red {
+  background-color: var(--action);
+  color: var(--texte-inverse);
+}
+
+
+/* Carte */
+.concert {
+  height: 100%;
+  overflow: hidden; /* l'image suit les coins arrondis */
+  border: 2px solid var(--bordure);
+  border-radius: var(--ry-cadre);
+  box-shadow: var(--ombre-carte);
+  background-color: var(--surface);
+}
+
+.concert > img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.concert-body {
+  padding: var(--space-3);
+}
+
+.concert-title {
+  margin-block: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.concert-title a {
+  text-decoration: none;
+}
+
+.concert-title a:hover {
+  text-decoration: underline;
+}
+
+.concert-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+}
+
+/* Citation (accueil et la salle) */
+.quote {
+  margin: 0;
+  padding-block: var(--space-6);
+  background-color: var(--surface-sombre);
+  color: var(--texte-inverse);
+}
+
+.quote blockquote {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-titre);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: var(--ls-titre-second);
+}
+
+.quote blockquote p {
+  margin: 0;
+}
+
+.quote figcaption {
+  color: var(--accent);
+  font-family: var(--font-titre);
+  font-weight: 600;
+}
+
+/* Champs de formulaire (programmation, contact, 404) */
+.field label,
+.filter-title {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-titre);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--ls-etiquette);
+  text-transform: uppercase;
+}
+
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--cible);
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px solid var(--bordure); /* contraste bien au-dessus de 3:1 */
+  border-radius: var(--ry-champ);
+  background-color: var(--surface-alt);
+  color: var(--texte);
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field-help {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+/* Pied de page */
+.site-footer {
+  padding: var(--space-5) var(--gouttiere);
+  background-color: var(--surface-sombre);
+  color: var(--texte-inverse);
+}
+
+.footer-logo {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-xl);
+}
+
+.footer-contact {
+  margin-top: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid rgb(251 240 217 / 0.3);
+}
+
+.footer-contact li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.footer-contact a,
+.footer-links a {
+  text-decoration: none;
+}
+
+.footer-contact a:hover,
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+.footer-links {
+  margin-top: var(--space-4);
+}
+
+.footer-links li {
+  margin-bottom: var(--space-2);
+}
+
+.copyright {
+  margin: var(--space-4) 0 0;
+  color: var(--accent);
+  font-size: var(--text-sm);
+}
+
+
+/* 4. Blocs par page
+   -------------------------------------------------------------------------- */
+
+/* ----- Accueil ----- */
+.hero-img {
+  width: 100%;
+  margin-top: var(--space-5);
+  border-radius: var(--ry-cadre);
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.concerts-section {
+  background-color: var(--surface-alt);
+}
+
+/* Carrousel : la liste défile à l'horizontale, une carte à la fois */
+.concerts-list {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory; /* les cartes se calent */
+  scroll-behavior: smooth;
+  scrollbar-width: none;         /* cache la barre de défilement */
+}
+
+.concerts-list > li {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  padding: 0 6px 6px 0;          /* place pour l'ombre de la carte */
+}
+
+.carousel-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-4);
+}
+
+.carousel-btn {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--bordure);
+  border-radius: var(--ry-bouton);
+  background-color: var(--accent);
+  cursor: pointer;
+}
+
+.carousel-btn:hover {
+  background-color: var(--surface);
+}
+
+/* Étapes 1, 2, 3 : les numéros viennent d'un compteur CSS */
+.steps {
+  counter-reset: etape;
+}
+
+.step {
+  position: relative;
+  margin-bottom: var(--space-4);
+  padding-left: var(--space-5);
+  counter-increment: etape;
+}
+
+.step::before {
+  content: counter(etape);
+  position: absolute;
+  top: -0.3rem;
+  left: 0;
+  color: var(--action);
+  font-family: var(--font-titre);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.step-title {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.step p {
+  margin: 0;
+}
+
+/* ----- Programmation (concert.html) ----- */
+.filter {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border: 2px solid var(--bordure);
+  border-radius: var(--ry-cadre);
+  box-shadow: var(--ombre-carte);
+  background-color: var(--surface-alt);
+}
+
+.filter-title {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-texte);
+  font-weight: 400;
+  letter-spacing: var(--ls-normal);
+  text-transform: none;
+}
+
+/* Sur la carte sable, les champs sont crème */
+.filter .field select {
+  background-color: var(--surface);
+}
+
+.concerts-count {
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.concerts-grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* ----- Fiches concert (les-abeilles-electriques.html, nila.html) ----- */
+.concert-photo {
+  margin-block: var(--space-5);
+}
+
+.concert-photo img {
+  width: 100%;
+  border-radius: var(--ry-cadre);
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.concert-photo figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+/* Carte « infos pratiques » */
+.infos {
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  border: 2px solid var(--bordure);
+  border-radius: var(--ry-cadre);
+  box-shadow: var(--ombre-carte);
+  background-color: var(--surface-alt);
+}
+
+.info + .info {
+  margin-top: var(--space-3);
+}
+
+.info dt {
+  font-family: var(--font-titre);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--ls-etiquette);
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.info dd {
+  margin: 0;
+  font-family: var(--font-titre);
+  font-weight: 600;
+}
+
+/* Liste avec coches : l'icône et le texte côte à côte */
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.checklist img {
+  flex-shrink: 0;   /* l'icône ne rétrécit pas */
+  margin-top: 0.2rem;
+}
+
+.subtitle {
+  margin-top: var(--space-5);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+/* Galerie */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: var(--ry-cadre);
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+
+/* La salle */
+.video {
+  width: 100%;
+  margin-top: var(--space-5);
+  border-radius: var(--ry-cadre);
+  background-color: var(--gris-clair);
+}
+
+/* La citation devient une carte arrondie dans la section */
+.quote-card {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border-radius: var(--ry-cadre);
+}
+
+.team li {
+  margin-bottom: var(--space-3);
+}
+
+.team-name {
+  margin: 0;
+  font-family: var(--font-texte);
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: var(--ls-normal);
+}
+
+.team p {
+  margin: 0;
+}
+
+/* Partenaires */
+.partners {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.partners li {
+  height: 5rem; /* hauteur fixe de la case */
+  padding: var(--space-2);
+  overflow: hidden; /* rien ne dépasse de la case */
+  border-radius: var(--ry-cadre);
+  background-color: white;
+}
+
+/* Case à fond noir (logo clair) */
+.partners .partner-dark {
+  background-color: #0f1014;
+}
+
+.partners img {
+  width: 100%;
+  height: 100%;              /* l'image prend exactement la place de la case */
+  object-fit: contain;
+}
+
+/* ----- Contact et 404 ----- */
+.contact-form {
+  margin-top: var(--space-5);
+}
+
+.contact-form .field {
+  margin-bottom: var(--space-4);
+}
+
+/* Case à cocher + son texte côte à côte */
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.checkbox input {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--action); /* couleur de la coche */
+}
+
+.find-title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.find-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.find-list img {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.map {
+  width: 100%;
+  aspect-ratio: 3 / 2;  /* forme du cadre, comme sur la maquette */
+  object-fit: cover;    /* l'image remplit le cadre sans être déformée */
+  margin-top: var(--space-5);
+  border-radius: var(--ry-cadre);
+}
+
+/* ----- Mentions légales ----- */
+.legal h2 {
+  margin-top: var(--space-5);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.legal h3 {
+  margin-top: var(--space-4);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.credits li {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+
+/* 5. Grand écran (à partir de 800 px environ)
+   -------------------------------------------------------------------------- */
+@media (min-width: 50em) {
+  :root {
+    --gouttiere: 64px;
+  }
+
+  .hero-title {
+    font-size: 4rem;
+  }
+
+  /* Le texte ne s'étale pas sur toute la largeur : plus facile à lire */
+  .hero-text,
+  .section > p,
+  .legal p {
+    max-width: 40rem;
+  }
+
+  /* Carrousel et liste des concerts : une carte en grand, pas trop large */
+  .concerts-list,
+  .carousel-buttons,
+  .concerts-grid {
+    max-width: 40rem;
+  }
+
+  /* Le formulaire et les infos ne prennent pas toute la largeur */
+  .filter,
+  .infos,
+  .contact-form {
+    max-width: 32rem;
+  }
+
+  .partners {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
