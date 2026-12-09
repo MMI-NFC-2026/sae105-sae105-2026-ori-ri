@@ -4,6 +4,10 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 
 ## La maquette
 
+choix : barre de recherche avec des exemples sur la page 404
+
+difficultés : associer toutes les couleurs (plutôt long que difficile)
+
 ## Le HTML
 
 ## Le CSS
