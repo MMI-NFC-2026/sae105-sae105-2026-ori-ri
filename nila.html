@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nila — Haute Tension</title>
+    <meta name="description" content="Nila en concert à Haute Tension le samedi 16 janvier 2027.">
+
+    <link rel="icon" href="assets/icons/logo-eclair.svg" type="image/svg+xml">
+
+    <!-- Polices Google Fonts : Rubik (titres) et Work Sans (texte) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Work+Sans:wght@400;600&display=swap">
+
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="index.html">
+        <img src="assets/icons/logo-eclair.svg" alt="" width="24" height="24">
+        Haute Tension
+      </a>
+
+      <button class="menu-button" type="button" popovertarget="menu">
+        <img src="assets/icons/menu.svg" alt="Menu" width="28" height="28">
+      </button>
+
+      <nav class="menu" id="menu" popover aria-label="Menu principal">
+        <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">
+          <img src="assets/icons/fermer.svg" alt="Fermer le menu" width="24" height="24">
+        </button>
+        <ul class="menu-list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="concert.html">La programmation</a></li>
+          <li><a href="la-salle.html">La salle</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- FIL D'ARIANE -->
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="concert.html">La programmation</a></li>
+          <li aria-current="page">Nila</li>
+        </ol>
+      </nav>
+
+
+      <div class="hero">
+        <p class="tag">Électro</p>
+        <h1 class="hero-title">Nila</h1>
+        <p class="hero-text">Des nappes de synthés, des voix enregistrées dans les rues de Montbéliard et un live qui ne ressemble jamais au précédent. Nila revient là où tout a commencé.</p>
+
+        <figure class="concert-photo">
+          <img src="assets/medias/item-2-nila.jpg" alt="Des machines et des synthétiseurs éclairés" width="600" height="400">
+          <figcaption>Les machines de Nila, pendant les balances.</figcaption>
+        </figure>
+
+        <!-- INFOS PRATIQUES -->
+        <dl class="infos">
+          <div class="info"><dt>Date</dt><dd>samedi 16 janvier 2027</dd></div>
+          <div class="info"><dt>Ouverture des portes</dt><dd>21 h, concert à 22 h</dd></div>
+          <div class="info"><dt>Style</dt><dd>électro</dd></div>
+          <div class="info"><dt>Tarif</dt><dd>15 €, réduit 12 €</dd></div>
+          <div class="info"><dt>Placement</dt><dd>debout, grande salle</dd></div>
+        </dl>
+
+        <p>
+          <a class="btn btn-red" href="contact.html">
+            Réserver une place
+            <img src="assets/icons/fleche.svg" alt="" width="20" height="20">
+          </a>
+        </p>
+      </div>
+
+      <!-- CE QUI VOUS ATTEND -->
+      <section class="section">
+        <h2 class="section-title">Ce qui vous attend</h2>
+        <ul class="checklist">
+            <li>
+                <img src="assets/icons/coche.svg" alt="" width="20" height="20">
+                En première partie, un DJ set de Polaroïd
+            </li>
+          <li>
+            <img src="assets/icons/coche.svg" alt="" width="20" height="20">
+            Un live de deux heures, sans entracte
+          </li>
+          <li>
+            <img src="assets/icons/coche.svg" alt="" width="20" height="20">
+            Une création lumière imaginée pour la soirée
+          </li>
+          <li>
+            <img src="assets/icons/coche.svg" alt="" width="20" height="20">
+            Une navette gratuite vers la gare de Montbéliard à 1 h
+          </li>
+        </ul>
+
+        <h3 class="subtitle">Accessibilité</h3>
+        <p>Spectacle avec lumières stroboscopiques, signalé à l’entrée. La salle est accessible en fauteuil : prévenez la billetterie.</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">En images</h2>
+        <ul class="gallery">
+          <li><img src="assets/medias/fiche-2-galerie-1.jpg" alt="Des lasers au-dessus d’une foule" width="300" height="300" loading="lazy"></li>
+          <li><img src="assets/medias/fiche-2-galerie-2.jpg" alt="Des mains sur une table de mixage" width="300" height="300" loading="lazy"></li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Un autre concert ?</h2>
+        <article class="concert">
+          <img src="assets/medias/item-1-les-abeilles-electriques.jpg" alt="Une guitariste sur scène, lumières chaudes" width="600" height="340" loading="lazy">
+          <div class="concert-body">
+            <p class="tag">Rock</p>
+            <h3 class="concert-title"><a href="les-abeilles-electriques.html">Les Abeilles Électriques</a></h3>
+            <p class="concert-info">
+              <img src="assets/icons/calendrier.svg" alt="" width="18" height="18">
+              <time datetime="2027-01-15T20:30">Ven. 15 janv. · 20 h 30</time>
+            </p>
+            <p class="concert-info">
+              <img src="assets/icons/lieu.svg" alt="" width="18" height="18">
+              Grande salle · 18 €
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="logo footer-logo" href="index.html">
+        <img src="assets/icons/logo-eclair.svg" alt="" width="26" height="26">
+        Haute Tension
+      </a>
+      <p><strong>Salle de musiques actuelles</strong></p>
+      <p>3 rue de la Centrale, 25700 Valentigney</p>
+      <p>Billetterie du mardi au vendredi, 14 h – 18 h · les soirs de concert dès l’ouverture des portes</p>
+
+      <ul class="footer-contact">
+        <li>
+          <img src="assets/icons/courriel.svg" alt="" width="20" height="20">
+          <a href="mailto:billetterie@haute-tension.fr">billetterie@haute-tension.fr</a>
+        </li>
+        <li>
+          <img src="assets/icons/telephone.svg" alt="" width="20" height="20">
+          <a href="tel:+33353010055">03 53 01 00 55</a>
+        </li>
+      </ul>
+
+      <ul class="footer-links">
+        <li><a href="concert.html">La programmation</a></li>
+        <li><a href="la-salle.html">La salle</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+
+      <p class="copyright"><small>© 2027 Haute Tension — association loi 1901</small></p>
+    </footer>
+  </body>
+</html>
