@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page introuvable — Haute Tension</title>
+    <meta name="description" content="Cette page n’existe pas ou a été supprimée.">
+
+    <link rel="icon" href="assets/icons/logo-eclair.svg" type="image/svg+xml">
+
+    <!-- Polices Google Fonts : Rubik (titres) et Work Sans (texte) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Work+Sans:wght@400;600&display=swap">
+
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="index.html">
+        <img src="assets/icons/logo-eclair.svg" alt="" width="24" height="24">
+        Haute Tension
+      </a>
+
+      <button class="menu-button" type="button" popovertarget="menu">
+        <img src="assets/icons/menu.svg" alt="Menu" width="28" height="28">
+      </button>
+
+      <nav class="menu" id="menu" popover aria-label="Menu principal">
+        <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">
+          <img src="assets/icons/fermer.svg" alt="Fermer le menu" width="24" height="24">
+        </button>
+        <ul class="menu-list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="concert.html">La programmation</a></li>
+          <li><a href="la-salle.html">La salle</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- FIL D'ARIANE -->
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="index.html">Accueil</a></li>
+          <li aria-current="page">Page introuvable</li>
+        </ol>
+      </nav>
+
+      <div class="hero">
+        <h1 class="hero-title">Page introuvable</h1>
+        <p>La page que vous cherchez n’existe pas ou a été supprimée.</p>
+
+        <form class="contact-form" action="#" method="get" role="search">
+          <p class="field">
+            <label for="recherche">Rechercher sur le site</label>
+            <input id="recherche" name="q" type="search" placeholder="Un artiste, un concert...">
+          </p>
+          <button class="btn btn-red" type="submit">Rechercher</button>
+        </form>
+
+        <p class="section-more">
+          <a class="btn" href="index.html">
+            Retour à l’accueil
+            <img src="assets/icons/fleche.svg" alt="" width="20" height="20">
+          </a>
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="logo footer-logo" href="index.html">
+        <img src="assets/icons/logo-eclair.svg" alt="" width="26" height="26">
+        Haute Tension
+      </a>
+      <p><strong>Salle de musiques actuelles</strong></p>
+      <p>3 rue de la Centrale, 25700 Valentigney</p>
+      <p>Billetterie du mardi au vendredi, 14 h – 18 h · les soirs de concert dès l’ouverture des portes</p>
+
+      <ul class="footer-contact">
+        <li>
+          <img src="assets/icons/courriel.svg" alt="" width="20" height="20">
+          <a href="mailto:billetterie@haute-tension.fr">billetterie@haute-tension.fr</a>
+        </li>
+        <li>
+          <img src="assets/icons/telephone.svg" alt="" width="20" height="20">
+          <a href="tel:+33353010055">03 53 01 00 55</a>
+        </li>
+      </ul>
+
+      <ul class="footer-links">
+        <li><a href="concert.html">La programmation</a></li>
+        <li><a href="la-salle.html">La salle</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+
+      <p class="copyright"><small>© 2027 Haute Tension — association loi 1901</small></p>
+    </footer>
+  </body>
+</html>
