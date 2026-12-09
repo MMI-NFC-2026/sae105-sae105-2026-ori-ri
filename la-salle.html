@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>La salle — Haute Tension</title>
+    <meta name="description" content="Haute Tension, salle de musiques actuelles associative installée dans l’ancienne centrale électrique de Valentigney.">
+
+    <link rel="icon" href="assets/icons/logo-eclair.svg" type="image/svg+xml">
+
+    <!-- Polices Google Fonts : Rubik (titres) et Work Sans (texte) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Work+Sans:wght@400;600&display=swap">
+
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="index.html">
+        <img src="assets/icons/logo-eclair.svg" alt="" width="24" height="24">
+        Haute Tension
+      </a>
+
+      <button class="menu-button" type="button" popovertarget="menu">
+        <img src="assets/icons/menu.svg" alt="Menu" width="28" height="28">
+      </button>
+
+      <nav class="menu" id="menu" popover aria-label="Menu principal">
+        <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide">
+          <img src="assets/icons/fermer.svg" alt="Fermer le menu" width="24" height="24">
+        </button>
+        <ul class="menu-list">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="concert.html">La programmation</a></li>
+          <li><a href="la-salle.html">La salle</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- FIL D'ARIANE -->
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="index.html">Accueil</a></li>
+          <li aria-current="page">La salle</li>
+        </ol>
+      </nav>
+
+      <div class="hero">
+        <h1 class="hero-title">La salle</h1>
+        <p class="hero-text">Haute Tension est une salle de musiques actuelles associative, installée depuis 2010 dans l’ancienne centrale électrique de Valentigney : 60 concerts par an, six studios de répétition et une école de musique.</p>
+
+        <!-- VIDÉO : ne démarre pas seule (pas d'autoplay), avec boutons et sous-titres -->
+        <video class="video" controls preload="metadata" width="600" height="338">
+          <source src="assets/medias/coulisses.mp4" type="video/mp4">
+          <track kind="subtitles" src="assets/medias/coulisses.vtt" srclang="fr" label="Français">
+          Votre navigateur ne lit pas la vidéo : Les coulisses d’un concert.
+        </video>
+      </div>
+
+      <!-- NOTRE HISTOIRE -->
+      <section class="section">
+        <h2 class="section-title">Notre histoire</h2>
+        <p>Pendant trente ans, la centrale a fourni l’électricité des usines de la vallée. Fermée en 1992, elle a été rachetée par la commune, puis confiée à une association de musiciens qui cherchaient un lieu pour répéter.</p>
+        <p>Les premiers concerts se donnaient au milieu des turbines. Après trois ans de travaux, la salle a rouvert en 2010 avec une acoustique pensée pour les musiques amplifiées, et une vraie scène.</p>
+
+        <figure class="quote quote-card">
+          <blockquote>
+            <p>« Ici, l’électricité a toujours fait du bruit. On a juste changé de fréquence. »</p>
+          </blockquote>
+          <figcaption>— Sandrine Marchal, directrice</figcaption>
+        </figure>
+      </section>
+
+      <!-- L'ÉQUIPE -->
+      <section class="section">
+        <h2 class="section-title">L’équipe</h2>
+        <ul class="team">
+          <li>
+            <h3 class="team-name">Sandrine Marchal</h3>
+            <p>Directrice</p>
+          </li>
+          <li>
+            <h3 class="team-name">Yanis Belkacem</h3>
+            <p>Programmateur</p>
+          </li>
+          <li>
+            <h3 class="team-name">Claire Petitjean</h3>
+            <p>Responsable de l’action culturelle</p>
+          </li>
+        </ul>
+      </section>
+
+
+      <section class="section">
+        <h2 class="section-title">Nos partenaires</h2>
+        <ul class="partners">
+          <li>Radio Vallée FM</li>
+          <li>Brasserie de la Centrale</li>
+          <li>École de musique Croche-Pied</li>
+          <li>Lycée des Métiers du Son</li>
+          <!-- il faut que je trouve les photos mais je ne les ai pas -->
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="logo footer-logo" href="index.html">
+        <img src="assets/icons/logo-eclair.svg" alt="" width="26" height="26">
+        Haute Tension
+      </a>
+      <p><strong>Salle de musiques actuelles</strong></p>
+      <p>3 rue de la Centrale, 25700 Valentigney</p>
+      <p>Billetterie du mardi au vendredi, 14 h – 18 h · les soirs de concert dès l’ouverture des portes</p>
+
+      <ul class="footer-contact">
+        <li>
+          <img src="assets/icons/courriel.svg" alt="" width="20" height="20">
+          <a href="mailto:billetterie@haute-tension.fr">billetterie@haute-tension.fr</a>
+        </li>
+        <li>
+          <img src="assets/icons/telephone.svg" alt="" width="20" height="20">
+          <a href="tel:+33353010055">03 53 01 00 55</a>
+        </li>
+      </ul>
+
+      <ul class="footer-links">
+        <li><a href="concert.html">La programmation</a></li>
+        <li><a href="la-salle.html">La salle</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+
+      <p class="copyright"><small>© 2027 Haute Tension — association loi 1901</small></p>
+    </footer>
+  </body>
+</html>
