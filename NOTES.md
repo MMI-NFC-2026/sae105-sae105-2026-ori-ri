@@ -22,8 +22,16 @@ Simple avec l'exemple donnée, il suffit de copier les couleurs, le style des bo
 
 ## L’accessibilité
 
+Facile de se reperer et tout est accessible (bouton, liens).
+
 ## Le poids des pages
+
+Je ne sais pas où est-ce qu'on voit ceci. Mais j'ai essayé de prendre une vidéo pas trop lourde.
 
 ## Le JavaScript
 
+Assez simple avec le cours
+
 ## L’IA
+
+L'ia a pas mal aidé surtout pour le css car le temps est trop court. Malgrès ça, toute la maquette et quelques parties des pages html ont été faites à la main. Les petits rajouts et modifications ont eux aussi étaient fait à la main.
