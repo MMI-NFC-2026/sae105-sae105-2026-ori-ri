@@ -15,6 +15,21 @@
 
     <link rel="stylesheet" href="css/style.css">
   </head>
+
+  <dialog id="lightbox">
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" src="assets/medias/accroche.jpg" alt="">
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-btn lightbox-prev" type="button" hidden>
+      <img src="assets/icons/bouton_precedent.svg" alt="Image précédente" width="22" height="22">
+    </button>
+    <button class="lightbox-btn lightbox-next" type="button" hidden>
+      <img src="assets/icons/bouton_suivant.svg" alt="Image suivante" width="22" height="22">
+    </button>
+  </dialog>
+  <script src="js/lightbox.js"></script>
+
   <body>
     <header class="site-header">
       <a class="logo" href="index.html">
@@ -56,11 +71,11 @@
         <p class="hero-text">Quatre musiciennes de Besançon, des guitares saturées et des refrains qu’on chante dès le deuxième couplet. Leur premier album, Essaim, sort ce printemps.</p>
 
         <figure class="concert-photo">
-          <img src="assets/medias/item-1-les-abeilles-electriques.jpg" alt="Une guitariste sur scène, lumières chaudes" width="600" height="400">
+          <img src="assets/medias/item-1-les-abeilles-electriques.jpg" data-full-img="assets/medias/item-1-les-abeilles-electriques.jpg" alt="Une guitariste sur scène, lumières chaudes" width="600" height="400">
           <figcaption>Les Abeilles Électriques en répétition, dans la salle du Club.</figcaption>
         </figure>
 
-        <!-- INFOS PRATIQUES -->
+
         <dl class="infos">
           <div class="info"><dt>Date</dt><dd>vendredi 15 janvier 2027</dd></div>
           <div class="info"><dt>Ouverture des portes</dt><dd>19 h 30, concert à 20 h 30</dd></div>
@@ -106,8 +121,10 @@
       <section class="section">
         <h2 class="section-title">En images</h2>
         <ul class="gallery">
-          <li><img src="assets/medias/fiche-1-galerie-1.jpg" alt="Une batterie sur scène en contre-jour" width="300" height="300" loading="lazy"></li>
-          <li><img src="assets/medias/fiche-1-galerie-2.jpg" alt="Le public pendant un concert rock" width="300" height="300" loading="lazy"></li>
+          <li><img src="assets/medias/fiche-1-galerie-1.jpg" data-full-img="assets/medias/fiche-1-galerie-1.jpg" alt="Une batterie sur scène en contre-jour" width="300" height="300" loading="lazy"></li>
+          <li><img src="assets/medias/fiche-1-galerie-2.jpg" data-full-img="assets/medias/fiche-1-galerie-2.jpg" alt="Le public pendant un concert rock" width="300" height="300" loading="lazy"></li>
+          <li><img src="assets/medias/fiche-2-galerie-1.jpg" data-full-img="assets/medias/fiche-2-galerie-1.jpg" alt="Une batterie sur scène en contre-jour" width="300" height="300" loading="lazy"></li>
+          <li><img src="assets/medias/fiche-2-galerie-2.jpg" data-full-img="assets/medias/fiche-2-galerie-2.jpg" alt="Le public pendant un concert rock" width="300" height="300" loading="lazy"></li>
         </ul>
       </section>
 

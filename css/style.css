@@ -9,7 +9,7 @@
   --vert: #1e3734;
   --gris-clair: #e3e3e3;
 
-  /* Rôles */
+  /* Rôles (comme dans le cours : on utilise les rôles, pas les couleurs) */
   --texte: var(--noir);
   --texte-inverse: var(--creme);
   --surface: var(--creme);
@@ -19,11 +19,11 @@
   --accent: var(--jaune);
   --action: var(--rouge);
 
-  /* Police */
+  /* Figma — police */
   --font-titre: "Rubik", system-ui, sans-serif;
   --font-texte: "Work Sans", system-ui, sans-serif;
 
-  /* Taille */
+  /* Figma — taille (14 · 16 · 21 · 28 · 38 · 50 px) */
   --text-sm: 0.875rem; /* 14 px */
   --text-base: 1rem; /* 16 px */
   --text-lg: 1.3125rem; /* 21 px */
@@ -31,19 +31,19 @@
   --text-2xl: 2.375rem; /* 38 px */
   --text-3xl: 3.125rem; /* 50 px */
 
-  /* Espacement des lettres (% figma / em CSS) */
+  /* Figma — espacement des lettres (en % dans Figma → em en CSS) */
   --ls-etiquette: 0.04em; /*  4 %   */
   --ls-normal: 0; /*  0 %   */
   --ls-titre-tertiaire: -0.01em; /* -1 %   */
   --ls-titre-second: -0.015em; /* -1,5 % */
   --ls-titre-princ: -0.02em; /* -2 %   */
 
-  /* Rayon */
+  /* Figma — rayon */
   --ry-bouton: 999px; /* bouton en pilule */
   --ry-cadre: 14px; /* cartes, images */
   --ry-champ: 8px; /* champs de formulaire (pas dans Figma, mesuré sur la maquette) */
 
-  /* Espacement */
+  /* Espacement — un pas de 8 px (comme le cours) */
   --space-1: 0.25rem; /*  4 px */
   --space-2: 0.5rem; /*  8 px */
   --space-3: 1rem; /* 16 px */
@@ -52,9 +52,9 @@
   --space-6: 4rem; /* 64 px */
 
   --gouttiere: 24px; /* marge sur les côtés */
-  --cible: 44px; 
+  --cible: 44px; /* cible tactile minimum */
 
-  /* Ombre des boutons et des cartes */
+  /* Ombre décalée des boutons et des cartes */
   --ombre: 4px 4px 0 var(--bordure);
   --ombre-carte: 6px 6px 0 var(--bordure);
 
@@ -112,6 +112,7 @@ dl {
   margin: 0 0 var(--space-3);
 }
 
+/* Les listes du site n'ont pas de puces (on les enlève une fois pour toutes) */
 ul,
 ol {
   margin: 0;
@@ -128,7 +129,8 @@ a {
   outline-offset: 3px;
 }
 
-/* Pour que le contenu n'aille pas au bord mais que les couleurs de fond si */
+/* Le contenu ne touche pas les bords : padding sur les ENFANTS de main,
+   pour que les fonds de couleur aillent jusqu'aux bords (comme le cours) */
 main > * {
   padding-inline: var(--gouttiere);
 }
@@ -136,7 +138,7 @@ main > * {
 
 /* 3. Blocs communs à toutes les pages */
 
-/* Header */
+/* En-tête */
 .site-header {
   display: flex;
   justify-content: space-between;
@@ -167,7 +169,7 @@ main > * {
   cursor: pointer;
 }
 
-/* Menu ouvert */
+/* Menu (popover) : plein écran, fond vert */
 .menu {
   inset: 0;
   width: auto;
@@ -181,7 +183,7 @@ main > * {
 
 .menu-close {
   margin-left: auto;
-  filter: invert(1); /* l'icône noire devient blanc sur le fond vert */
+  filter: invert(1); /* l'icône noire devient claire sur le fond vert */
 }
 
 .menu-list {
@@ -226,7 +228,7 @@ main > * {
   text-decoration: underline;
 }
 
-/* Haut de chaque page */
+/* Accroche (le haut de chaque page) */
 .hero {
   padding-block: var(--space-5) var(--space-6);
 }
@@ -234,7 +236,7 @@ main > * {
 .hero-title {
   font-size: var(--text-3xl);
   font-weight: 800;
-  hyphens: auto; /* coupe le mot "programmation" avec un tiret si il est trop long et ne peux pas s'afficher en entier */
+  hyphens: auto; /* coupe « program-mation » si le mot ne tient pas */
 }
 
 .hero-text {
@@ -256,7 +258,7 @@ main > * {
   margin-top: var(--space-5);
 }
 
-/* Étiquette jaune */
+/* Étiquette (Rock, Électro…) */
 .tag {
   display: inline-block;
   padding: var(--space-1) var(--space-3);
@@ -269,7 +271,7 @@ main > * {
   text-transform: uppercase;
 }
 
-/* Étiquette rouge complet */
+/* Étiquette rouge « Complet » */
 .tag-complet {
   background-color: var(--action);
   color: var(--texte-inverse);
@@ -302,7 +304,7 @@ main > * {
   transition: transform var(--duree), box-shadow var(--duree);
 }
 
-/* Au survol, le bouton s'appuie dans son ombre */
+/* Au survol, le bouton « s'enfonce » dans son ombre */
 .btn:hover {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0 var(--bordure);
@@ -313,7 +315,7 @@ main > * {
   color: var(--texte-inverse);
 }
 
-/* Bouton désactivé (gris et non cliquable) */
+/* Bouton désactivé (grisé, non cliquable) */
 .btn-disabled {
   background-color: #b5b5b5;
   cursor: not-allowed;
@@ -324,7 +326,7 @@ main > * {
   box-shadow: var(--ombre);
 }
 
-/* Carte concert */
+/* Carte concert (accueil, programmation, fiches) */
 .concert {
   height: 100%;
   overflow: hidden; /* l'image suit les coins arrondis */
@@ -366,7 +368,7 @@ main > * {
   font-size: var(--text-sm);
 }
 
-/* Citation */
+/* Citation (accueil et la salle) */
 .quote {
   margin: 0;
   padding-block: var(--space-6);
@@ -393,7 +395,7 @@ main > * {
   font-weight: 600;
 }
 
-/* Champs de formulaire */
+/* Champs de formulaire (programmation, contact, 404) */
 .field label,
 .filter-title {
   display: block;
@@ -412,7 +414,7 @@ main > * {
   width: 100%;
   min-height: var(--cible);
   padding: var(--space-2) var(--space-3);
-  border: 1.5px solid var(--bordure);
+  border: 1.5px solid var(--bordure); /* contraste bien au-dessus de 3:1 */
   border-radius: var(--ry-champ);
   background-color: var(--surface-alt);
   color: var(--texte);
@@ -479,6 +481,115 @@ main > * {
 }
 
 
+/* Lightbox : image en grand */
+img[data-full-img] {
+  cursor: zoom-in; /* curseur loupe au survol */
+}
+
+#lightbox {
+  max-width: 90vw;
+  max-height: 90vh;
+  padding: 0; /* pas de cadre autour de la photo */
+  border: none; /* pas de contour */
+  background: none; /* pas de fond blanc */
+  overflow: visible;
+  cursor: zoom-out;
+}
+
+#lightbox[open] {
+  animation: zoom 0.4s ease-out; /* rapide au début, doux à la fin */
+}
+
+@keyframes zoom {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* Le fond derrière la photo s'assombrit */
+#lightbox::backdrop {
+  background: rgb(0 0 0 / 0.75);
+  animation: fade 0.4s ease-out;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Pas de contour noir autour de la photo */
+#lightbox:focus,
+#lightbox:focus-visible {
+  outline: none;
+}
+
+/* Pas de défilement de la page pendant que la photo est ouverte */
+body:has(#lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox-figure {
+  margin: 0;
+}
+
+.lightbox-img {
+  display: block;
+  max-width: 90vw;
+  max-height: 80vh; /* laisse la place pour la légende */
+  border-radius: var(--ry-cadre);
+}
+
+.lightbox-caption {
+  margin-top: var(--space-2);
+  color: var(--texte-inverse);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+/* Flèches précédent / suivant, posées sur les bords de la photo */
+.lightbox-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%); /* centrée en hauteur */
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--bordure);
+  border-radius: var(--ry-bouton);
+  background-color: var(--accent);
+  cursor: pointer;
+}
+
+.lightbox-btn:hover {
+  background-color: var(--surface);
+}
+
+.lightbox-prev {
+  left: var(--space-2);
+}
+
+.lightbox-next {
+  right: var(--space-2);
+}
+
+/* hidden doit vraiment cacher (sinon display: grid prend le dessus) */
+.lightbox-btn[hidden],
+.lightbox-caption[hidden] {
+  display: none;
+}
+
+/* Si la personne a réglé « réduire les animations » sur son appareil */
+@media (prefers-reduced-motion: reduce) {
+  #lightbox[open],
+  #lightbox::backdrop {
+    animation: none;
+  }
+}
+
+
 /* 4. Blocs par page */
 
 /* Accueil */
@@ -494,7 +605,7 @@ main > * {
   background-color: var(--surface-alt);
 }
 
-/* Carrousel */
+/* Carrousel : la liste défile à l'horizontale, une carte à la fois */
 .concerts-list {
   display: flex;
   gap: var(--space-4);
@@ -531,7 +642,7 @@ main > * {
   background-color: var(--surface);
 }
 
-/* Étapes */
+/* Étapes 1, 2, 3 : les numéros viennent d'un compteur CSS */
 .steps {
   counter-reset: etape;
 }
@@ -583,7 +694,7 @@ main > * {
   text-transform: none;
 }
 
-/* Sur la carte, les champs sont crème */
+/* Sur la carte sable, les champs sont crème */
 .filter .field select {
   background-color: var(--surface);
 }
@@ -598,7 +709,7 @@ main > * {
   gap: var(--space-5);
 }
 
-/* Fiches concert (les-abeilles-electriques et nila) */
+/* Fiches concert (les-abeilles-electriques.html, nila.html) */
 .concert-photo {
   margin-block: var(--space-5);
 }
@@ -615,7 +726,7 @@ main > * {
   font-size: var(--text-sm);
 }
 
-/* Carte infos pratiques */
+/* Carte « infos pratiques » */
 .infos {
   margin-bottom: var(--space-5);
   padding: var(--space-4);
@@ -644,7 +755,7 @@ main > * {
   font-weight: 600;
 }
 
-/* Liste avec coches */
+/* Liste avec coches : l'icône et le texte côte à côte */
 .checklist li {
   display: flex;
   align-items: flex-start;
@@ -663,7 +774,7 @@ main > * {
   font-weight: 600;
 }
 
-/* Galerie */
+/* Galerie : 2 photos côte à côte */
 .gallery {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -718,24 +829,24 @@ main > * {
 .partners li {
   height: 5rem; /* hauteur fixe de la case */
   padding: var(--space-2);
-  overflow: hidden; /* rien ne dépasse */
+  overflow: hidden; /* rien ne dépasse de la case */
   border-radius: var(--ry-cadre);
   background-color: white;
 }
 
-/* Case à fond noir */
+/* Case à fond noir : même noir que le fond du logo SUGER */
 .partners .partner-dark {
   background-color: #0f1014;
 }
 
 .partners img {
   width: 100%;
-  height: 100%; /* l'image prend exactement la place de la case */
-  object-fit: contain;
+  height: 100%; /* l'image prend exactement la place de la case… */
+  object-fit: contain; /* …et le logo s'y range en entier, sans déformation */
 }
 
 /* Contact et 404 */
-/* La liste d'attente */
+/* La liste d'attente suit le formulaire de contact : moins d'espace au-dessus */
 .waitlist {
   padding-top: 0;
 }
@@ -748,7 +859,7 @@ main > * {
   margin-bottom: var(--space-4);
 }
 
-/* Case à cocher + texte côte à côte */
+/* Case à cocher + son texte côte à côte */
 .checkbox {
   display: flex;
   align-items: flex-start;
@@ -784,7 +895,7 @@ main > * {
 
 .map {
   width: 100%;
-  aspect-ratio: 3 / 2; /* forme du cadre */
+  aspect-ratio: 3 / 2; /* forme du cadre, comme sur la maquette */
   object-fit: cover; /* l'image remplit le cadre sans être déformée */
   margin-top: var(--space-5);
   border-radius: var(--ry-cadre);

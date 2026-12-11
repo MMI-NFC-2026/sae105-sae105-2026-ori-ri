@@ -15,6 +15,21 @@
 
     <link rel="stylesheet" href="css/style.css">
   </head>
+
+  <dialog id="lightbox">
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" src="assets/medias/accroche.jpg" alt="">
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-btn lightbox-prev" type="button" hidden>
+      <img src="assets/icons/bouton_precedent.svg" alt="Image précédente" width="22" height="22">
+    </button>
+    <button class="lightbox-btn lightbox-next" type="button" hidden>
+      <img src="assets/icons/bouton_suivant.svg" alt="Image suivante" width="22" height="22">
+    </button>
+  </dialog>
+  <script src="js/lightbox.js"></script>
+
   <body>
     <header class="site-header">
       <a class="logo" href="index.html">
@@ -56,7 +71,7 @@
         <p class="hero-text">Des nappes de synthés, des voix enregistrées dans les rues de Montbéliard et un live qui ne ressemble jamais au précédent. Nila revient là où tout a commencé.</p>
 
         <figure class="concert-photo">
-          <img src="assets/medias/item-2-nila.jpg" alt="Des machines et des synthétiseurs éclairés" width="600" height="400">
+          <img src="assets/medias/item-2-nila.jpg" data-full-img="assets/medias/item-2-nila.jpg" alt="Des machines et des synthétiseurs éclairés" width="600" height="400">
           <figcaption>Les machines de Nila, pendant les balances.</figcaption>
         </figure>
 
@@ -110,8 +125,10 @@
       <section class="section">
         <h2 class="section-title">En images</h2>
         <ul class="gallery">
-          <li><img src="assets/medias/fiche-2-galerie-1.jpg" alt="Des lasers au-dessus d’une foule" width="300" height="300" loading="lazy"></li>
-          <li><img src="assets/medias/fiche-2-galerie-2.jpg" alt="Des mains sur une table de mixage" width="300" height="300" loading="lazy"></li>
+          <li><img src="assets/medias/fiche-2-galerie-1.jpg" data-full-img="assets/medias/fiche-2-galerie-1.jpg" alt="Des lasers au-dessus d’une foule" width="300" height="300" loading="lazy"></li>
+          <li><img src="assets/medias/fiche-2-galerie-2.jpg" data-full-img="assets/medias/fiche-2-galerie-2.jpg" alt="Des mains sur une table de mixage" width="300" height="300" loading="lazy"></li>
+          <li><img src="assets/medias/fiche-1-galerie-1.jpg" data-full-img="assets/medias/fiche-1-galerie-1.jpg" alt="Des lasers au-dessus d’une foule" width="300" height="300" loading="lazy"></li>
+          <li><img src="assets/medias/fiche-1-galerie-2.jpg" data-full-img="assets/medias/fiche-1-galerie-2.jpg" alt="Des mains sur une table de mixage" width="300" height="300" loading="lazy"></li>
         </ul>
       </section>
 
